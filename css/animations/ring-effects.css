@@ -1,0 +1,55 @@
+/* Ring states by day count: arc (1..min-1) → fill (min) → rays (min+1, min+2) → halo (7). */
+.ring__body { transform-origin: 0 0; transition: transform 0.25s var(--ease-out); }
+.ring-slot:hover .ring__body { transform: scale(1.07); }
+.ring-slot:focus-visible .ring__base { stroke: var(--ink); stroke-opacity: 1; }
+.ring-slot:focus-visible .ring-hit { stroke: var(--amber); stroke-width: 2; stroke-dasharray: 3 3; }
+
+/* Arc grows step by step */
+.ring__arc {
+  transform: rotate(-90deg); transform-origin: 0 0;
+  transition: stroke-dashoffset var(--dur-arc) var(--ease-out);
+}
+
+/* Closing at minDays: amber fill with hatch texture */
+.ring__fill, .ring__hatch {
+  transform-origin: 0 0; opacity: 0; transform: scale(0.55);
+  transition: opacity 0.35s var(--ease-out), transform var(--dur-pop) var(--ease-spring);
+}
+.ring__fill { fill: var(--accent); }
+.ring.is-complete .ring__fill { opacity: 1; transform: none; }
+.ring.is-complete .ring__hatch { opacity: 0.9; transform: none; }
+.ring__base { transition: opacity 0.3s; }
+.ring.is-complete .ring__base { opacity: 0; }
+
+.ring.is-popping .ring__body { animation: ring-pop var(--dur-pop) var(--ease-spring); }
+.ring.is-popping .ring__fill { animation: ring-shimmer var(--dur-pop) ease-out; }
+
+/* Current week: slow pulse on the outline */
+.ring-slot.is-current .ring__base { animation: ring-pulse 3.2s ease-in-out infinite; stroke-width: 2; }
+
+/* Bonus days: sun rays (length driven by --k per ray, intensity by --f) */
+.ring__rays { pointer-events: none; }
+.ring__ray {
+  stroke: var(--accent);
+  transform-box: fill-box; transform-origin: 50% 100%;
+  transform: scaleY(var(--k, 0));
+  opacity: 0;
+  transition: transform var(--dur-rays) var(--ease-spring), opacity 0.3s;
+}
+.ring.has-rays .ring__ray { opacity: 1; }
+.ring.has-rays .ring__rays { filter: drop-shadow(0 0 calc(2px + var(--f, 0) * 6px) var(--accent-glow)); }
+
+/* Full week: rhythmic long/short rays + radial halo */
+.ring__halo { opacity: 0; pointer-events: none; transform-origin: 0 0; transition: opacity var(--dur-rays) var(--ease-out); }
+.ring.has-rays .ring__halo { opacity: var(--halo, 0); }
+.ring.is-full .ring__halo { animation: halo-glow 4s ease-in-out infinite; }
+.ring.is-full .ring__rays { animation: rays-rhythm 2.4s ease-in-out infinite; }
+.halo-stop { stop-color: var(--accent); }
+.halo-stop--in { stop-opacity: 0.5; }
+.halo-stop--mid { stop-opacity: 0.2; }
+.halo-stop--out { stop-opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-slot.is-current .ring__base { animation: none; stroke: var(--accent); }
+  .ring.is-full .ring__halo, .ring.is-full .ring__rays { animation: none; }
+}

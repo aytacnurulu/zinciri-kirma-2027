@@ -1,0 +1,47 @@
+/* Page layout: horizontal infinity on desktop, vertical hourglass on portrait mobile. */
+#app { max-width: 1280px; margin: 0 auto; padding: var(--space-4) var(--space-4) var(--space-6); }
+
+.topbar { display: grid; gap: var(--space-3); padding-bottom: var(--space-3); }
+.topbar__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+.topbar__actions { display: flex; align-items: center; gap: var(--space-2); }
+
+.chain-tabs {
+  display: flex; align-items: center; gap: var(--space-2);
+  padding: var(--space-2) 0 var(--space-3);
+  border-bottom: 1px solid var(--line-soft);
+}
+.chain-tabs__list { display: flex; gap: var(--space-2); overflow-x: auto; flex: 1 1 auto; padding: 2px; scrollbar-width: none; }
+.chain-tabs__list::-webkit-scrollbar { display: none; }
+.chain-tools { display: flex; gap: 2px; margin-left: auto; }
+
+.main { padding-top: var(--space-4); }
+.board { display: grid; gap: var(--space-4); }
+.board__intro { display: grid; gap: var(--space-1); max-width: 70ch; }
+
+.board__stage { position: relative; width: 100%; margin: 0 auto; container-type: inline-size; }
+.board__stage--horizontal { max-width: 1240px; }
+.board__stage--vertical { max-width: 560px; }
+.board__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+
+.prompt {
+  position: absolute; transform: translate(-50%, -50%);
+  display: grid; gap: 0.5em; text-align: center; justify-items: center; pointer-events: none;
+}
+.prompt > * { pointer-events: auto; }
+
+.legend {
+  display: grid; grid-template-columns: auto 1fr; gap: var(--space-5); align-items: center;
+  padding-top: var(--space-4); border-top: 1px solid var(--line-soft);
+}
+.legend__rings { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+.legend__rules { display: grid; gap: 2px; font-family: var(--font-serif); color: var(--ink); max-width: 60ch; }
+
+@media (max-width: 768px) {
+  #app { padding: var(--space-3) var(--space-3) var(--space-6); }
+  .legend { grid-template-columns: 1fr; gap: var(--space-4); }
+  .chain-tabs { flex-wrap: wrap; }
+  .chain-tabs__list { flex-basis: 100%; }
+  .chain-tools { margin-left: 0; }
+}
+.chain-tabs__list { min-width: 0; }
+.board { padding: 0 8px; }

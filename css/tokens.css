@@ -1,0 +1,52 @@
+/* Design tokens: the only place colours, fonts, sizes, radii and shadows are defined. */
+:root {
+  --paper: #FAF8F3;
+  --paper-2: #F2EEE3;
+  --ink: #23201E;
+  --ink-soft: #6B625A;
+  --line: #B3A78F;
+  --line-soft: #E3DCCB;
+  --amber: #D97706;
+  --amber-2: #F59E0B;
+  --accent: var(--amber);
+  --accent-glow: rgba(217, 119, 6, 0.65);
+  --danger: #B91C1C;
+  --success: #15803D;
+
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Bahnschrift", "DIN Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", sans-serif;
+
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.9375rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.25rem;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(35, 32, 30, 0.08);
+  --shadow-md: 0 6px 20px rgba(35, 32, 30, 0.12);
+  --shadow-lg: 0 24px 60px rgba(35, 32, 30, 0.28);
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* Motion defaults (js/animations/motionConfig.js keeps these in sync). */
+  --dur-arc: 520ms;
+  --dur-pop: 620ms;
+  --dur-rays: 600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}

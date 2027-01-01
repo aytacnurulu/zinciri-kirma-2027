@@ -1,0 +1,17 @@
+/* Modal, tab, language-switch and toast transitions. */
+.modal__backdrop { opacity: 0; transition: opacity 0.22s ease; }
+.modal__dialog { opacity: 0; transform: translateY(18px) scale(0.985); transition: opacity 0.26s var(--ease-out), transform 0.26s var(--ease-out); }
+.modal.is-open .modal__backdrop { opacity: 1; }
+.modal.is-open .modal__dialog { opacity: 1; transform: none; }
+.modal.is-leaving .modal__dialog { transform: translateY(12px) scale(0.985); }
+@media (max-width: 768px) {
+  .modal__dialog { transform: translateY(40px); }
+}
+
+.is-tab-entering { animation: fade-slide-in 0.32s var(--ease-out); }
+.is-lang-swapping { animation: lang-swap 0.26s ease; }
+
+.toast { opacity: 0; transform: translateY(10px); transition: opacity 0.24s ease, transform 0.24s var(--ease-out); }
+.toast.is-visible { opacity: 1; transform: none; }
+
+.chain-tab, .btn, .lang-switch__btn { transition-property: background-color, color, border-color, transform; }

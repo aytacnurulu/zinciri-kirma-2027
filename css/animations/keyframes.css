@@ -1,0 +1,46 @@
+/* @keyframes definitions + global reduced-motion guard. */
+@keyframes ring-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.16); }
+  65% { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+@keyframes ring-shimmer {
+  0% { filter: brightness(1); }
+  40% { filter: brightness(1.35) saturate(1.2); }
+  100% { filter: brightness(1); }
+}
+@keyframes ring-pulse {
+  0%, 100% { stroke: var(--line); stroke-opacity: 1; }
+  50% { stroke: var(--accent); stroke-opacity: 0.75; }
+}
+@keyframes ray-grow {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes halo-glow {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+@keyframes rays-rhythm {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.82; }
+}
+@keyframes fade-slide-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lang-swap {
+  0% { opacity: 1; }
+  40% { opacity: 0.25; }
+  100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
